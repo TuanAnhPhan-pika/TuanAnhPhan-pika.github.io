@@ -7,7 +7,6 @@
   <meta name="description" content="Phan Tuấn Anh builds and evaluates applied machine learning systems in Ho Chi Minh City.">
   <title>Phan Tuấn Anh — Applied Machine Learning</title>
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -26,24 +25,6 @@
         <p class="intro-copy">I build ML prototypes, test where they fail, and turn them into tools people can use.</p>
         <div class="hero-actions"><a class="button" href="#work">View case studies <span aria-hidden="true">↓</span></a><span class="location">Ho Chi Minh City, Vietnam</span></div>
       </div>
-      <section class="lab" aria-labelledby="lab-title">
-        <div class="lab-top"><span><span class="lab-dot"></span> INTERACTIVE DEMO</span><span>SCAMGUARD-VN</span></div>
-        <div class="lab-body">
-          <h2 id="lab-title">Triage a message</h2>
-          <p class="lab-help">Choose a Vietnamese sample to explore how context changes the triage decision.</p>
-          <div class="sample-group" role="group" aria-label="Example messages">
-            <button type="button" data-example="otp" aria-pressed="true">OTP request</button>
-            <button type="button" data-example="link" aria-pressed="false">Unverified link</button>
-            <button type="button" data-example="warning" aria-pressed="false">Safety notice</button>
-          </div>
-          <div class="lab-result" aria-live="polite" aria-atomic="true">
-            <blockquote id="message" lang="vi">Gửi mã OTP cho anh để anh xác nhận đơn hàng giúp em nhé.</blockquote>
-            <div class="result-line"><span id="signal" class="signal high">HIGH EVIDENCE</span><span id="action">OTP disclosure</span></div>
-            <p id="explanation" class="explanation">The sender directly requests a one-time code.</p>
-          </div>
-          <p class="demo-note">Illustrative examples with predefined responses.</p>
-        </div>
-      </section>
     </section>
 
     <section class="work wrap" id="work" aria-labelledby="work-title">
@@ -51,7 +32,8 @@
       <article class="project" id="scamguard">
         <div class="project-aside"><p class="eyebrow">01 / Applied NLP</p><h3>ScamGuard-VN</h3><p>Vietnamese scam-message triage from mobile input to model evaluation.</p><a class="text-link" href="https://github.com/TuanAnhPhan-pika/SCAMGUARD-VN">Source and evaluation ↗</a></div>
         <div class="project-main">
-          <div class="metrics"><div><strong>96.72%</strong><span>Risk macro-F1 · dev set</span></div><div><strong>76.50%</strong><span>Pipeline strict accuracy · independent set</span></div><div><strong>200</strong><span>Independent examples</span></div></div>
+          <details class="evaluation"><summary>Risk model · <strong>96.72%</strong> macro-F1</summary><p>Development set of 398 examples. Macro-F1 gives each risk class equal weight when combining class-level F1 scores.</p></details>
+          <details class="evaluation"><summary>End-to-end pipeline · <strong>76.50%</strong> strict accuracy</summary><p>Independent set of 200 examples. Strict accuracy counts exact matches to the reference risk label.</p></details>
           <details><summary>Read case study</summary><div class="case">
             <h4>Problem</h4><p>A quoted or negated request for sensitive information can look similar to a direct request. The prototype uses both the action and its context to support triage.</p>
             <h4>My contribution</h4><p>In a team of three, I trained XLM-RoBERTa models for sensitive actions and risk. I contributed to Android OCR and the integration with the FastAPI inference service.</p>
